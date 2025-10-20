@@ -13,8 +13,8 @@ from ptr import test_result
 
 
 class FakeEventLoop:
-    def close(*args, **kwargs) -> None:
-        ...
+    def close(*args, **kwargs) ->None:
+        pass
 
     def run_until_complete(*args, **kwargs) -> int:
         return 0
