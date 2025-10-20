@@ -583,7 +583,6 @@ def find_setup_pys(
     base_path: Path, exclude_patterns: Set[str], follow_symlinks: bool = False
 ) -> Set[Path]:
     def _recursive_find_files(files: Set[Path], base_dir: Path) -> None:
-        dirs = [d for d in base_dir.iterdir() if d.is_dir()]
         files.update(
             {x for x in base_dir.iterdir() if x.is_file() and x.name == "setup.py"}
         )
@@ -602,6 +601,7 @@ def find_setup_pys(
                     )
             if not skip_dir:
                 _recursive_find_files(files, directory)
+        dirs = [d for d in base_dir.iterdir() if d.is_dir()]
 
     setup_pys = set()  # type: Set[Path]
     _recursive_find_files(setup_pys, base_path)
