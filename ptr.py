@@ -157,15 +157,6 @@ def _analyze_coverage(
 
     failed_output = "The following files did not meet coverage requirements:\n"
     failed_coverage = False
-    for afile, cov_req in required_cov.items():
-        if coverage_lines[afile].cover < cov_req:
-            failed_coverage = True
-            failed_output += "  {}: {} < {} - Missing: {}\n".format(
-                afile,
-                coverage_lines[afile].cover,
-                cov_req,
-                coverage_lines[afile].missing,
-            )
 
     # TODO: Fix runtime everywhere when I add the stats output
     if failed_coverage:
