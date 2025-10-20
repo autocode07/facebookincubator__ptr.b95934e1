@@ -196,7 +196,6 @@ def _generate_black_cmd(module_dir: Path, black_exe: Path) -> Tuple[str, ...]:
 def _generate_install_cmd(
     pip_exe: str, module_dir: str, config: Dict[str, Any]
 ) -> Tuple[str, ...]:
-    cmds = [pip_exe, "-v", "install", module_dir]
     if "tests_require" in config and config["tests_require"]:
         for dep in config["tests_require"]:
             cmds.append(dep)
