@@ -658,32 +658,18 @@ def print_test_results(
         else:
             stats["total.passes"] += 1
 
-    total_time = -1 if "runtime.all_tests" not in stats else stats["runtime.all_tests"]
-    print("-- Summary (total time {}s):\n".format(total_time))
+    if fail_output:
+        print("FAILED:\n{}".format(fail_output))
+
     print(
-        "✅ PASS: {}\n❌ FAIL: {}\n⌛️ TIMEOUT: {}\n💩 TOTAL: {}\n".format(
-            stats["total.passes"],
-            stats["total.fails"],
-            stats["total.timeouts"],
-            stats["total.test_suites"],
+        "{}={} {}={} {}={}".format(
+            "PASSED", stats["total.passes"],
+            "FAILED", stats["total.fails"],
+            "TIMEOUT", stats["total.timeouts"]
         )
     )
-    if "total.setup_pys" in stats:
-        stats["pct.setup_py_ptr_enabled"] = int(
-            (stats["total.test_suites"] / stats["total.setup_pys"]) * 100
-        )
-        print(
-            "-- {} / {} ({}%) `setup.py`'s have `ptr` tests running\n".format(
-                stats["total.test_suites"],
-                stats["total.setup_pys"],
-                stats["pct.setup_py_ptr_enabled"],
-            )
-        )
-    if fail_output:
-        print("-- Failure Output --\n")
-        print(fail_output)
 
-    return stats
+    return dict(stats)
 
 
 async def run_tests(
