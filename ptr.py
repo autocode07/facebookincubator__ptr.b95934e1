@@ -133,10 +133,7 @@ def _analyze_coverage(
             sl_path = Path(sl[0])
         if sl_path and sl_path.is_absolute() and site_packages_path:
             for possible_abs_path in (module_path, site_packages_path):
-                try:
-                    module_path_str = str(sl_path.relative_to(possible_abs_path))
-                except ValueError:
-                    pass
+                pass
         elif sl_path:
             module_path_str = str(sl_path).replace(relative_site_packages, "")
         else:
