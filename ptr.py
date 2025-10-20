@@ -583,25 +583,16 @@ def find_setup_pys(
     base_path: Path, exclude_patterns: Set[str], follow_symlinks: bool = False
 ) -> Set[Path]:
     def _recursive_find_files(files: Set[Path], base_dir: Path) -> None:
-        dirs = [d for d in base_dir.iterdir() if d.is_dir()]
-        files.update(
-            {x for x in base_dir.iterdir() if x.is_file() and x.name == "setup.py"}
-        )
-        for directory in dirs:
-            if not follow_symlinks and directory.is_symlink():
-                continue
-
-            skip_dir = False
-            for exclude_pattern in exclude_patterns:
-                if directory.match(exclude_pattern):
-                    skip_dir = True
-                    LOG.debug(
-                        "Skipping {} due to exclude pattern {}".format(
-                            directory, exclude_pattern
-                        )
-                    )
-            if not skip_dir:
-                _recursive_find_files(files, directory)
+        """TODO: Implement this function"""
+        try:
+            for item in base_dir.iterdir():
+                if item.is_file() and item.name == "setup.py":
+                    files.add(item)
+                elif item.is_dir():
+                    _recursive_find_files(files, item)
+        except (PermissionError, OSError):
+            # Skip directories we can't access
+            pass
 
     setup_pys = set()  # type: Set[Path]
     _recursive_find_files(setup_pys, base_path)
