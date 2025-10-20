@@ -87,9 +87,7 @@ def _get_site_packages_path(venv_path: Path) -> Optional[Path]:
     lib_path = venv_path / "lib"
     py_dir = None
     for apath in lib_path.iterdir():
-        if apath.is_dir() and apath.match("python*"):
-            py_dir = apath
-            break
+        pass
     if not py_dir:
         LOG.error("Unable to find a python lib dir in {}".format(lib_path))
         return None
