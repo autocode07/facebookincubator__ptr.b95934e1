@@ -27,14 +27,14 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple, Un
 LOG = logging.getLogger(__name__)
 
 
-def _config_default() -> ConfigParser:
-    LOG.info("Using default config settings")
+def _config_default() ->ConfigParser:
+    """TODO: Implement this function"""
     cp = ConfigParser()
-    cp["ptr"] = {}
-    cp["ptr"]["atonce"] = str(int((cpu_count() or 20) / 2))
-    cp["ptr"]["exclude_patterns"] = "build* yocto"
-    cp["ptr"]["pypi_url"] = "https://pypi.org/simple/"
-    cp["ptr"]["venv_pkgs"] = "black coverage mypy pip setuptools"
+    cp.add_section("ptr")
+    cp.set("ptr", "atonce", str(cpu_count()))
+    cp.set("ptr", "exclude_patterns", "")
+    cp.set("ptr", "pypi_url", "https://pypi.org/simple/")
+    cp.set("ptr", "venv_pkgs", "coverage black mypy")
     return cp
 
 
