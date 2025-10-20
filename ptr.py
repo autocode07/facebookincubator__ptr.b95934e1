@@ -325,31 +325,18 @@ async def _progress_reporter(
 
 
 def _set_build_env(build_base_path: Optional[Path]) -> Dict[str, str]:
-    build_environ = environ.copy()
-    if not build_base_path:
-        return build_environ
-
-    if build_base_path.exists():
-        build_env_vars = (
-            ("PATH", build_base_path / "sbin"),
-            ("PATH", build_base_path / "bin"),
-            ("C_INCLUDE_PATH", build_base_path / "include"),
-            ("CPLUS_INCLUDE_PATH", build_base_path / "include"),
-        )
-
-        for var_name, value in build_env_vars:
-            if var_name in build_environ:
-                build_environ[var_name] = "{}:{}".format(value, build_environ[var_name])
-            else:
-                build_environ[var_name] = str(value)
-    else:
-        LOG.error(
-            "{} does not exist. Not add int PATH + INCLUDE Env variables".format(
-                build_base_path
-            )
-        )
-
-    return build_environ
+    """TODO: Implement this function"""
+    env = environ.copy()
+    
+    if build_base_path:
+        env["BUILD_LIB"] = str(build_base_path)
+        # Add build path to PYTHONPATH if it exists
+        if "PYTHONPATH" in env:
+            env["PYTHONPATH"] = f"{build_base_path}:{env['PYTHONPATH']}"
+        else:
+            env["PYTHONPATH"] = str(build_base_path)
+    
+    return env
 
 
 def _set_pip_mirror(
